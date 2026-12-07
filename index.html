@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blockfall</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game">
+    <aside class="panel left">
+      <section class="box">
+        <h2>HOLD</h2>
+        <canvas id="hold" width="96" height="96"></canvas>
+      </section>
+      <section class="box stats">
+        <div><span>점수</span><strong id="score">0</strong></div>
+        <div><span>최고</span><strong id="best">0</strong></div>
+        <div><span>레벨</span><strong id="level">1</strong></div>
+        <div><span>라인</span><strong id="lines">0</strong></div>
+      </section>
+    </aside>
+
+    <div class="board-wrap">
+      <canvas id="board" width="300" height="600"></canvas>
+      <div id="overlay" class="overlay intro">
+        <img class="logo" src="assets/logo.webp" alt="" />
+        <h1>BLOCKFALL</h1>
+        <p id="overlay-msg">Enter 또는 버튼을 눌러 시작</p>
+        <button id="start-btn">시작</button>
+      </div>
+    </div>
+
+    <aside class="panel right">
+      <section class="box">
+        <h2>NEXT</h2>
+        <canvas id="next" width="96" height="288"></canvas>
+      </section>
+      <section class="box keys">
+        <p><kbd>←</kbd><kbd>→</kbd> 이동</p>
+        <p><kbd>↓</kbd> 소프트 드롭</p>
+        <p><kbd>Space</kbd> 하드 드롭</p>
+        <p><kbd>↑</kbd><kbd>X</kbd> 회전 / <kbd>Z</kbd> 역회전</p>
+        <p><kbd>C</kbd> 홀드 · <kbd>P</kbd> 일시정지</p>
+      </section>
+    </aside>
+  </main>
+
+  <div class="touch" aria-label="터치 컨트롤">
+    <button data-act="left">◀</button>
+    <button data-act="rotate">⟳</button>
+    <button data-act="right">▶</button>
+    <button data-act="soft">▼</button>
+    <button data-act="hard">⤓</button>
+    <button data-act="hold">H</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
